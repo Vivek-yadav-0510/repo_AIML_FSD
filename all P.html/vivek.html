@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeIQ - AI-Powered Smart Resume Reviewer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="resume.css">
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen text-white">
+    <!-- Navigation -->
+    <nav class="bg-black/20 backdrop-blur-lg border-b border-white/10 sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-brain text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">ResumeIQ</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#analyzer" class="hover:text-cyan-400 transition-colors">Analyzer</a>
+                    <a href="#features" class="hover:text-cyan-400 transition-colors">Features</a>
+                    <a href="#industry" class="hover:text-cyan-400 transition-colors">Industry Focus</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+                </div>
+                <button class="md:hidden text-white hover:text-cyan-400">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="container mx-auto px-6 py-20 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-6xl md:text-8xl font-extrabold mb-6 leading-tight">
+                <span class="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                    Smart Resume
+                </span>
+                <br>
+                <span class="text-white">Revolution</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
+                AI-powered resume analysis with real-time scoring, industry-specific insights, 
+                and ATS optimization that adapts to your career goals
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-gradient-to-r from-cyan-500 to-purple-600 px-8 py-4 rounded-xl text-lg font-semibold hover:from-cyan-400 hover:to-purple-500 transform hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-cyan-500/25">
+                    <i class="fas fa-upload mr-2"></i>
+                    Start Analysis
+                </button>
+                <button class="border border-white/20 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-white/10 transition-all duration-300">
+                    <i class="fas fa-play mr-2"></i>
+                    Watch Demo
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Analyzer Section -->
+    <main id="analyzer" class="container mx-auto px-6 py-20">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Upload Area -->
+            <section class="lg:col-span-2">
+                <div class="bg-gradient-to-br from-slate-800/50 to-purple-900/20 backdrop-blur-lg rounded-2xl border border-white/10 p-8">
+                    <h2 class="text-3xl font-bold mb-6 flex items-center">
+                        <i class="fas fa-file-upload text-cyan-400 mr-3"></i>
+                        Upload Your Resume
+                    </h2>
+                    
+                    <!-- Drag & Drop Zone -->
+                    <div id="dropZone" class="border-2 border-dashed border-cyan-400/30 rounded-xl p-12 text-center hover:border-cyan-400/60 hover:bg-cyan-400/5 transition-all duration-300 cursor-pointer">
+                        <div class="upload-icon mb-4">
+                            <i class="fas fa-cloud-upload-alt text-6xl text-cyan-400/60"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Drag & Drop Your Resume</h3>
+                        <p class="text-gray-400 mb-4">Support for PDF, DOC, DOCX formats</p>
+                        <button class="bg-gradient-to-r from-cyan-600 to-purple-600 px-6 py-3 rounded-lg font-medium hover:from-cyan-500 hover:to-purple-500 transition-all duration-300">
+                            Choose File
+                        </button>
+                        <input type="file" id="fileInput" class="hidden" accept=".pdf,.doc,.docx">
+                    </div>
+
+                    <!-- Industry Selection -->
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold mb-4 flex items-center">
+                            <i class="fas fa-industry text-purple-400 mr-2"></i>
+                            Target Industry
+                        </h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <button class="industry-btn bg-slate-700/50 hover:bg-gradient-to-r hover:from-cyan-600 hover:to-purple-600 border border-white/10 rounded-lg p-3 text-sm font-medium transition-all duration-300" data-industry="tech">
+                                <i class="fas fa-laptop-code mb-1"></i><br>Technology
+                            </button>
+                            <button class="industry-btn bg-slate-700/50 hover:bg-gradient-to-r hover:from-cyan-600 hover:to-purple-600 border border-white/10 rounded-lg p-3 text-sm font-medium transition-all duration-300" data-industry="finance">
+                                <i class="fas fa-chart-line mb-1"></i><br>Finance
+                            </button>
+                            <button class="industry-btn bg-slate-700/50 hover:bg-gradient-to-r hover:from-cyan-600 hover:to-purple-600 border border-white/10 rounded-lg p-3 text-sm font-medium transition-all duration-300" data-industry="healthcare">
+                                <i class="fas fa-heartbeat mb-1"></i><br>Healthcare
+                            </button>
+                            <button class="industry-btn bg-slate-700/50 hover:bg-gradient-to-r hover:from-cyan-600 hover:to-purple-600 border border-white/10 rounded-lg p-3 text-sm font-medium transition-all duration-300" data-industry="marketing">
+                                <i class="fas fa-bullhorn mb-1"></i><br>Marketing
+                            </button>
+                            <button class="industry-btn bg-slate-700/50 hover:bg-gradient-to-r hover:from-cyan-600 hover:to-purple-600 border border-white/10 rounded-lg p-3 text-sm font-medium transition-all duration-300" data-industry="education">
+                                <i class="fas fa-graduation-cap mb-1"></i><br>Education
+                            </button>
+                            <button class="industry-btn bg-slate-700/50 hover:bg-gradient-to-r hover:from-cyan-600 hover:to-purple-600 border border-white/10 rounded-lg p-3 text-sm font-medium transition-all duration-300" data-industry="consulting">
+                                <i class="fas fa-handshake mb-1"></i><br>Consulting
+                            </button>
+                            <button class="industry-btn bg-slate-700/50 hover:bg-gradient-to-r hover:from-cyan-600 hover:to-purple-600 border border-white/10 rounded-lg p-3 text-sm font-medium transition-all duration-300" data-industry="design">
+                                <i class="fas fa-palette mb-1"></i><br>Design
+                            </button>
+                            <button class="industry-btn bg-slate-700/50 hover:bg-gradient-to-r hover:from-cyan-600 hover:to-purple-600 border border-white/10 rounded-lg p-3 text-sm font-medium transition-all duration-300" data-industry="sales">
+                                <i class="fas fa-handshake mb-1"></i><br>Sales
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Score Dashboard -->
+            <aside class="space-y-6">
+                <!-- Overall Score -->
+                <div class="bg-gradient-to-br from-slate-800/50 to-purple-900/20 backdrop-blur-lg rounded-2xl border border-white/10 p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-tachometer-alt text-cyan-400 mr-2"></i>
+                        Overall Score
+                    </h3>
+                    <div class="relative w-32 h-32 mx-auto mb-4">
+                        <canvas id="scoreChart" width="128" height="128"></canvas>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span id="overallScore" class="text-3xl font-bold text-cyan-400">--</span>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div id="scoreLabel" class="text-sm text-gray-400">Upload resume to start</div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="bg-gradient-to-br from-slate-800/50 to-purple-900/20 backdrop-blur-lg rounded-2xl border border-white/10 p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-chart-bar text-purple-400 mr-2"></i>
+                        Quick Stats
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">ATS Compatibility</span>
+                            <div class="flex items-center">
+                                <div class="w-16 bg-slate-600 rounded-full h-2 mr-2">
+                                    <div id="atsScore" class="bg-gradient-to-r from-green-400 to-green-600 h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                                <span id="atsPercentage" class="text-sm font-medium">0%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">Keyword Match</span>
+                            <div class="flex items-center">
+                                <div class="w-16 bg-slate-600 rounded-full h-2 mr-2">
+                                    <div id="keywordScore" class="bg-gradient-to-r from-yellow-400 to-orange-500 h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                                <span id="keywordPercentage" class="text-sm font-medium">0%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">Structure</span>
+                            <div class="flex items-center">
+                                <div class="w-16 bg-slate-600 rounded-full h-2 mr-2">
+                                    <div id="structureScore" class="bg-gradient-to-r from-blue-400 to-purple-500 h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                                <span id="structurePercentage" class="text-sm font-medium">0%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">Impact</span>
+                            <div class="flex items-center">
+                                <div class="w-16 bg-slate-600 rounded-full h-2 mr-2">
+                                    <div id="impactScore" class="bg-gradient-to-r from-pink-400 to-red-500 h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                                <span id="impactPercentage" class="text-sm font-medium">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="bg-gradient-to-br from-slate-800/50 to-purple-900/20 backdrop-blur-lg rounded-2xl border border-white/10 p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-lightbulb text-yellow-400 mr-2"></i>
+                        AI Insights
+                    </h3>
+                    <div id="aiInsights" class="space-y-3 text-sm">
+                        <div class="text-gray-400 italic">Upload your resume to get personalized insights...</div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Analysis Results -->
+        <section id="analysisResults" class="mt-16 hidden">
+            <div class="bg-gradient-to-br from-slate-800/50 to-purple-900/20 backdrop-blur-lg rounded-2xl border border-white/10 p-8">
+                <h2 class="text-3xl font-bold mb-8 flex items-center">
+                    <i class="fas fa-analytics text-cyan-400 mr-3"></i>
+                    Detailed Analysis
+                </h2>
+
+                <!-- Tabs -->
+                <div class="flex flex-wrap gap-2 mb-8 border-b border-white/10">
+                    <button class="tab-btn active px-6 py-3 rounded-t-lg font-medium transition-all duration-300" data-tab="overview">
+                        <i class="fas fa-eye mr-2"></i>Overview
+                    </button>
+                    <button class="tab-btn px-6 py-3 rounded-t-lg font-medium transition-all duration-300" data-tab="keywords">
+                        <i class="fas fa-key mr-2"></i>Keywords
+                    </button>
+                    <button class="tab-btn px-6 py-3 rounded-t-lg font-medium transition-all duration-300" data-tab="structure">
+                        <i class="fas fa-sitemap mr-2"></i>Structure
+                    </button>
+                    <button class="tab-btn px-6 py-3 rounded-t-lg font-medium transition-all duration-300" data-tab="ats">
+                        <i class="fas fa-robot mr-2"></i>ATS Check
+                    </button>
+                    <button class="tab-btn px-6 py-3 rounded-t-lg font-medium transition-all duration-300" data-tab="improvements">
+                        <i class="fas fa-arrow-up mr-2"></i>Improvements
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div id="tabContent">
+                    <!-- Overview Tab -->
+                    <div class="tab-content active" data-tab="overview">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4">Strengths</h3>
+                                <ul id="strengthsList" class="space-y-2">
+                                    <!-- Dynamic content -->
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4">Areas for Improvement</h3>
+                                <ul id="improvementsList" class="space-y-2">
+                                    <!-- Dynamic content -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keywords Tab -->
+                    <div class="tab-content" data-tab="keywords">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4 text-green-400">Found Keywords</h3>
+                                <div id="foundKeywords" class="flex flex-wrap gap-2">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4 text-orange-400">Missing Keywords</h3>
+                                <div id="missingKeywords" class="flex flex-wrap gap-2">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Structure Tab -->
+                    <div class="tab-content" data-tab="structure">
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4">Section Analysis</h3>
+                                <div id="sectionAnalysis" class="space-y-4">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ATS Tab -->
+                    <div class="tab-content" data-tab="ats">
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4">ATS Compatibility Report</h3>
+                                <div id="atsReport" class="space-y-4">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Improvements Tab -->
+                    <div class="tab-content" data-tab="improvements">
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-xl font-semibold mb-4">Priority Recommendations</h3>
+                                <div id="recommendations" class="space-y-4">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Features Section -->
+    <section id="features" class="container mx-auto px-6 py-20">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                <span class="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+                    Revolutionary Features
+                </span>
+            </h2>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                Experience the future of resume optimization with our cutting-edge AI technology
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-gradient-to-br from-slate-800/50 to-purple-900/20 backdrop-blur-lg rounded-2xl border border-white/10 p-8 hover:border-cyan-400/30 transition-all duration-300 hover:transform hover:scale-105">
+                <div class="w-16 h-16 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-brain text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">AI-Powered Analysis</h3>
+                <p class="text-gray-300">Advanced machine learning algorithms analyze your resume against industry standards and job requirements.</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-800/50 to-purple-900/20 backdrop-blur-lg rounded-2xl border border-white/10 p-8 hover:border-cyan-400/30 transition-all duration-300 hover:transform hover:scale-105">
+                <div class="w-16 h-16 bg-gradient-to-r from-purple-400 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-chart-line text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Real-time Scoring</h3>
+                <p class="text-gray-300">Get instant feedback with live scoring that updates as you make changes to your resume.</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-800/50 to-purple-900/20 backdrop-blur-lg rounded-2xl border border-white/10 p-8 hover:border-cyan-400/30 transition-all duration-300 hover:transform hover:scale-105">
+                <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-emerald-500 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-robot text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">ATS Optimization</h3>
+                <p class="text-gray-300">Ensure your resume passes through Applicant Tracking Systems with our ATS compatibility checker.</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-800/50 to-purple-900/20 backdrop-blur-lg rounded-2xl border border-white/10 p-8 hover:border-cyan-400/30 transition-all duration-300 hover:transform hover:scale-105">
+                <div class="w-16 h-16 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-key text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Keyword Optimization</h3>
+                <p class="text-gray-300">Identify missing keywords and optimize your content for specific job roles and industries.</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-800/50 to-purple-900/20 backdrop-blur-lg rounded-2xl border border-white/10 p-8 hover:border-cyan-400/30 transition-all duration-300 hover:transform hover:scale-105">
+                <div class="w-16 h-16 bg-gradient-to-r from-red-400 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-industry text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Industry-Specific Insights</h3>
+                <p class="text-gray-300">Get tailored recommendations based on your target industry and career level.</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-800/50 to-purple-900/20 backdrop-blur-lg rounded-2xl border border-white/10 p-8 hover:border-cyan-400/30 transition-all duration-300 hover:transform hover:scale-105">
+                <div class="w-16 h-16 bg-gradient-to-r from-indigo-400 to-purple-500 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-magic text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Smart Suggestions</h3>
+                <p class="text-gray-300">Receive intelligent recommendations for improving content, structure, and formatting.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/30 backdrop-blur-lg border-t border-white/10 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-brain text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">ResumeIQ</span>
+                    </div>
+                    <p class="text-gray-400">
+                        The most advanced AI-powered resume analyzer that helps you land your dream job.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Features</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">AI Analysis</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">ATS Checker</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Keyword Optimizer</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Industry Insights</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Resume Templates</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Career Tips</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Interview Prep</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Job Search</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-gradient-to-r hover:from-cyan-500 hover:to-purple-600 transition-all duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-gradient-to-r hover:from-cyan-500 hover:to-purple-600 transition-all duration-300">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center hover:bg-gradient-to-r hover:from-cyan-500 hover:to-purple-600 transition-all duration-300">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 ResumeIQ. All rights reserved. Built with AI innovation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

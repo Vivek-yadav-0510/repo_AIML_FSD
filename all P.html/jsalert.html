@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        var x = parseInt(prompt("Enter the number"));
+        var i;
+        var j;
+        if (x < 3) {
+            alert("value is less than 3");
+        }
+        else {
+            var a = confirm("Do you want to print");
+            if (a) {
+                for (i = 0; i <= x; i++) {
+                    for (j = 0; j <= i; j++) {
+                        document.write("*");
+                    }
+                    document.write("<br>");
+                }
+            }
+            else {
+                alert("not print");
+            }
+        }
+    </script>
+</body>
+
+</html>

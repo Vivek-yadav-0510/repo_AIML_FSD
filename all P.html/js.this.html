@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function student(id, name, year, course)
+{
+    this.stdid=id;
+    this.stdname=name;
+    this.stdyear=year;
+    this.stdcourse=course;
+    this.std_info=function(){
+        return this.stdid+""+this.stdname+""+this.stdyear+""+this.stdcourse;
+    };
+}
+var std1=new student (001,"Vivek",2,"Btech");
+
+        
+document.write(std1.std_info());
+    </script>
+</body>
+</html>
